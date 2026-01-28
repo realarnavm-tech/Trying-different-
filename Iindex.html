@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GLITCH SCENTS | System Loading...</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --neon-green: #00ff88;
+            --neon-red: #ff0055;
+            --neon-blue: #00ccff;
+            --bg-dark: #050505;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #fff;
+            font-family: 'Rajdhani', sans-serif;
+            overflow-x: hidden;
+            cursor: crosshair; /* Gamer Vibe */
+        }
+
+        /* GLITCH TEXT EFFECT */
+        .glitch {
+            font-family: 'Orbitron', sans-serif;
+            position: relative;
+        }
+        .glitch::before, .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg-dark);
+        }
+        .glitch::before {
+            left: 2px; text-shadow: -1px 0 var(--neon-red);
+            clip: rect(24px, 550px, 90px, 0);
+            animation: glitch-anim-2 3s infinite linear alternate-reverse;
+        }
+        .glitch::after {
+            left: -2px; text-shadow: -1px 0 var(--neon-blue);
+            clip: rect(85px, 550px, 140px, 0);
+            animation: glitch-anim 2.5s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim {
+            0% { clip: rect(13px, 9999px, 81px, 0); }
+            100% { clip: rect(69px, 9999px, 19px, 0); }
+        }
+        @keyframes glitch-anim-2 {
+            0% { clip: rect(65px, 9999px, 11px, 0); }
+            100% { clip: rect(28px, 9999px, 93px, 0); }
+        }
+
+        /* NEON GLOW CARD */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s ease;
+        }
+        .glass-card:hover {
+            border-color: var(--neon-green);
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
+            transform: translateY(-5px) scale(1.02);
+        }
+
+        /* HAPTIC RIPPLE */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(0, 255, 136, 0.4);
+            transform: scale(0);
+            animation: ripple-animation 0.6s linear;
+            pointer-events: none;
+        }
+        @keyframes ripple-animation {
+            to { transform: scale(4); opacity: 0; }
+        }
+
+        /* LOADING SCREEN */
+        #loader {
+            position: fixed; inset: 0; background: #000; z-index: 50;
+            display: flex; align-items: center; justify-content: center;
+            flex-direction: column;
+        }
+        .bar { width: 0%; height: 2px; background: var(--neon-green); transition: width 2s ease; }
+    </style>
+</head>
+<body>
+
+    <div id="loader">
+        <h1 class="text-2xl font-bold tracking-widest text-green-400 mb-4 animate-pulse">INITIALIZING SYSTEM...</h1>
+        <div class="w-64 h-1 bg-gray-800 rounded">
+            <div id="progress-bar" class="bar"></div>
+        </div>
+    </div>
+
+    <nav class="flex justify-between items-center p-6 border-b border-gray-800 sticky top-0 bg-black/80 backdrop-blur-md z-40">
+        <div class="text-2xl font-bold tracking-tighter text-white font-['Orbitron']">
+            GLITCH<span class="text-[#00ff88]">_SCENTS</span>
+        </div>
+        <div class="relative">
+            <span class="absolute -top-2 -right-2 bg-[#00ff88] text-black text-xs font-bold px-1 rounded-sm" id="cart-count">0</span>
+            <button class="text-xl">🛒</button>
+        </div>
+    </nav>
+
+    <section class="min-h-screen flex flex-col items-center justify-center text-center px-4 relative overflow-hidden">
+        <div class="absolute inset-0 z-0 opacity-20" 
+             style="background-image: linear-gradient(#333 1px, transparent 1px), linear-gradient(90deg, #333 1px, transparent 1px); background-size: 40px 40px;">
+        </div>
+
+        <h1 class="glitch text-5xl md:text-8xl font-black mb-4 z-10" data-text="LEVEL UP YOUR SCENT">
+            LEVEL UP YOUR SCENT
+        </h1>
+        <p class="text-gray-400 text-lg md:text-xl tracking-widest mb-8 z-10 font-mono">
+            // GAMING INSPIRED FRAGRANCES <br> <span class="text-[#00ff88]">EST. 2026</span>
+        </p>
+        
+        <button class="bg-transparent border border-[#00ff88] text-[#00ff88] px-8 py-3 font-bold hover:bg-[#00ff88] hover:text-black transition-all duration-300 tracking-widest clip-btn z-10">
+            INITIATE SHOPPING_
+        </button>
+    </section>
+
+    <section class="py-20 px-6 max-w-6xl mx-auto">
+        <h2 class="text-3xl font-['Orbitron'] mb-12 border-l-4 border-[#00ff88] pl-4">DATA_VARIANTS [3]</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            
+            <div class="glass-card p-6 rounded-xl relative group">
+                <div class="absolute top-4 right-4 text-xs text-red-500 font-bold border border-red-500 px-2 py-1">AGGRESSIVE</div>
+                <div class="h-64 bg-gray-900/50 rounded-lg mb-6 flex items-center justify-center overflow-hidden">
+                    <span class="text-6xl animate-pulse">🥊</span> </div>
+                <h3 class="text-2xl font-bold font-['Orbitron']">COMBAT MODE</h3>
+                <p class="text-gray-400 text-sm mt-2 mb-4">Spicy notes. For the rushers and entry fraggers.</p>
+                <div class="flex justify-between items-center mt-4">
+                    <span class="text-xl font-bold text-[#00ff88]">₹999</span>
+                    <button class="add-btn bg-white text-black px-4 py-2 font-bold text-sm hover:bg-[#00ff88] transition-colors">
+                        ADD TO LOADOUT
+                    </button>
+                </div>
+            </div>
+
+            <div class="glass-card p-6 rounded-xl relative group">
+                <div class="absolute top-4 right-4 text-xs text-blue-400 font-bold border border-blue-400 px-2 py-1">STRATEGIC</div>
+                <div class="h-64 bg-gray-900/50 rounded-lg mb-6 flex items-center justify-center">
+                    <span class="text-6xl animate-pulse">🧊</span>
+                </div>
+                <h3 class="text-2xl font-bold font-['Orbitron']">ARENA BLUE</h3>
+                <p class="text-gray-400 text-sm mt-2 mb-4">Cool aqua freshness. For the IGLs and snipers.</p>
+                <div class="flex justify-between items-center mt-4">
+                    <span class="text-xl font-bold text-blue-400">₹999</span>
+                    <button class="add-btn bg-white text-black px-4 py-2 font-bold text-sm hover:bg-blue-400 transition-colors">
+                        ADD TO LOADOUT
+                    </button>
+                </div>
+            </div>
+
+            <div class="glass-card p-6 rounded-xl relative group">
+                <div class="absolute top-4 right-4 text-xs text-yellow-400 font-bold border border-yellow-400 px-2 py-1">SURVIVAL</div>
+                <div class="h-64 bg-gray-900/50 rounded-lg mb-6 flex items-center justify-center">
+                    <span class="text-6xl animate-pulse">☢️</span>
+                </div>
+                <h3 class="text-2xl font-bold font-['Orbitron']">BATTLE GROUND</h3>
+                <p class="text-gray-400 text-sm mt-2 mb-4">Earthy & Woody. Last man standing vibe.</p>
+                <div class="flex justify-between items-center mt-4">
+                    <span class="text-xl font-bold text-yellow-400">₹999</span>
+                    <button class="add-btn bg-white text-black px-4 py-2 font-bold text-sm hover:bg-yellow-400 transition-colors">
+                        ADD TO LOADOUT
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="border-t border-gray-800 p-8 text-center text-gray-500 font-mono text-sm">
+        <p>SYSTEM_ID: ARNAV_MISHRA_2026 // GLITCH SCENTS LTD.</p>
+        <p class="mt-2 text-xs opacity-50">INITIATED IN INDIA</p>
+    </footer>
+
+    <script>
+        // 1. FAKE LOADING SYSTEM
+        window.onload = () => {
+            const bar = document.getElementById('progress-bar');
+            const loader = document.getElementById('loader');
+            
+            // Bar fills up
+            setTimeout(() => bar.style.width = "100%", 100);
+            
+            // Screen vanishes
+            setTimeout(() => {
+                loader.style.opacity = "0";
+                loader.style.pointerEvents = "none"; // Click through
+            }, 2000);
+        };
+
+        // 2. HAPTIC FEEDBACK ENGINE (VIBRATION)
+        const buttons = document.querySelectorAll('button, .glass-card');
+        buttons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                if(navigator.vibrate) navigator.vibrate(30); // 30ms buzz
+                
+                // Add to cart logic visually
+                if(btn.classList.contains('add-btn')) {
+                    const count = document.getElementById('cart-count');
+                    let val = parseInt(count.innerText);
+                    count.innerText = val + 1;
+                    
+                    // Button Text Change
+                    let originalText = btn.innerText;
+                    btn.innerText = "ACQUIRED ✅";
+                    setTimeout(() => btn.innerText = originalText, 2000);
+                }
+            });
+        });
+
+        // 3. NEON RIPPLE EFFECT
+        document.addEventListener('click', (e) => {
+            const ripple = document.createElement('div');
+            ripple.classList.add('ripple');
+            ripple.style.left = `${e.clientX - 10}px`;
+            ripple.style.top = `${e.clientY - 10}px`;
+            ripple.style.width = '20px';
+            ripple.style.height = '20px';
+            document.body.appendChild(ripple);
+            
+            setTimeout(() => ripple.remove(), 600);
+        });
+
+        // 4. RANDOM GLITCH TITLE (Fun Interaction)
+        const title = document.querySelector('h1');
+        setInterval(() => {
+            if(Math.random() > 0.9) { // 10% chance
+                title.style.textShadow = "2px 2px #ff0055, -2px -2px #00ff88";
+                setTimeout(() => title.style.textShadow = "none", 100);
+            }
+        }, 1000);
+
+    </script>
+</body>
+</html>
